@@ -1,6 +1,6 @@
 {
   "name": "fusheng-kelaode-workbench",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "浮生氪劳德工作台 · 在自己的云服务器上运行官方 Claude Code CLI，提供对话、文件、终端与监控底座，内置可选多账号轮询和任务恢复插件。",
   "private": true,
   "type": "module",
@@ -43,10 +43,10 @@
   "dependencies": {
     "@xterm/addon-fit": "^0.11.0",
     "@xterm/xterm": "^6.0.0",
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.2",
     "express": "^5.1.0",
     "marked": "^16.4.0",
-    "monaco-editor": "0.57.0"
+    "monaco-editor": "0.58.0"
   },
   "overrides": {
     "dompurify": "$dompurify"

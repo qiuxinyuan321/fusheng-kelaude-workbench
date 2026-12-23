@@ -114,7 +114,7 @@ hello-world/
 
 **2. 启用它**
 
-打开工作台 → 顶栏的 **创意工坊** → **开发** → **重新扫描插件目录**，然后在 **已安装** 里点「启用」，确认它申请的权限。顶栏会多出一个「Hello World」标签，「运行监控」页底部会多出一张小组件卡片，<kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> 命令面板里会多出「打个招呼」。
+打开工作台 → 顶栏的 **更多操作 → 创意工坊** → **开发** → **重新扫描插件目录**，然后在 **已安装** 里点「启用」，确认它申请的权限。顶栏会多出一个「Hello World」标签，「运行监控」页底部会多出一张小组件卡片，<kbd>Ctrl</kbd> / <kbd>⌘</kbd> + <kbd>K</kbd> 命令面板里会多出「打个招呼」。
 
 **3. 改代码**
 
@@ -479,7 +479,7 @@ SDK 自动加载一份基础样式，所有颜色都来自皮肤变量，所以*
 npm run plugin:new -- my-skin --theme
 ```
 
-脚手架会把默认皮肤「云杉」的全部颜色复制进 `manifest.json`，改颜色就行：
+脚手架会把默认皮肤「陶白」的全部颜色复制进 `manifest.json`，改颜色就行：
 
 ```json
 {
@@ -502,7 +502,7 @@ npm run plugin:new -- my-skin --theme
 ```
 
 - **`scheme`**：`light` 或 `dark`，决定浏览器原生控件（滚动条、表单）的配色。
-- **`tokens`**：至少 8 个，建议写全下面 57 个**核心变量**。没写的核心变量会回落到浅色的「云杉」，所以**深色皮肤务必写全**。`focus`、`chart-1`、`sh-1` 等**派生变量**会根据核心变量自动计算，一般不用写，也可以覆盖。
+- **`tokens`**：至少 8 个，建议写全下面 57 个**核心变量**。没写的核心变量会回落到浅色的「陶白」，所以**深色皮肤务必写全**。`focus`、`chart-1`、`sh-1` 等**派生变量**会根据核心变量自动计算，一般不用写，也可以覆盖。
 - **`terminal`**（可选）：网页终端的 xterm 配色，键名为 `background` `foreground` `cursor` `cursorAccent` `selectionBackground` 和 16 个 ANSI 颜色（`black` … `brightWhite`）。
 - **`editor`**（可选）：Monaco 编辑器配色，键名为 `background` `foreground` `lineHighlight` `lineNumber` `lineNumberActive` `selection` `inactiveSelection` `cursor` `indentGuide` `comment` `keyword` `string` `number` `type` `diffAdd` `diffAddBg` `diffDel` `diffHunk` `diffMeta`。
 - `terminal` 和 `editor` 的值只能是 `#rrggbb` 或 `#rrggbbaa`；省略时根据 `tokens` 自动生成。

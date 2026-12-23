@@ -6,7 +6,7 @@
 
 <p><b>在浏览器里，用 Claude Code 运维你的云服务器。</b></p>
 
-<p>对话 · 审批 · 终端 · 文件 · 运行监控，一个页面全部搞定。<br>插件 · 创意工坊 · 11 款皮肤，随你打造。<br>自托管工作台底座 · 可选多账号与任务续跑。</p>
+<p>对话 · 审批 · 终端 · 文件 · 运行监控，一个页面全部搞定。<br>插件 · 创意工坊 · 13 款皮肤，随你打造。<br>自托管工作台底座 · 可选多账号与任务续跑。</p>
 
 <p>
 <a href="https://github.com/qiuxinyuan321/fusheng-kelaude-workbench/actions/workflows/ci.yml"><img src="https://github.com/qiuxinyuan321/fusheng-kelaude-workbench/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
@@ -150,7 +150,7 @@ Token 构成、上下文占用、执行轨迹、文件活动与 API 等价费用
 <td valign="top">
 
 **🎨 创意工坊与皮肤**<br>
-在页面里浏览、一键安装社区作品，安装包校验 sha256。11 款皮肤，终端、编辑器和插件一起换色。
+在页面里浏览、一键安装社区作品，安装包校验 sha256。13 款皮肤，终端、编辑器和插件一起换色。
 
 </td>
 </tr>
@@ -179,6 +179,14 @@ Claude 还在干活时也能补充要求或纠正方向：点「引导」或按 
 </table>
 
 ## 截图
+
+新版采用「陶白」和「炭夜」两套配色。登录、新会话、发送和面板切换都有过渡动画，系统开启「减少动态效果」时自动关闭。点左上角的侧栏按钮可以收起会话列表，点右上角的执行过程图标可查看步骤与文件变更。
+
+以下示例使用模拟数据。部分插件和审批截图来自早期版本。
+
+<p align="center">
+  <img src="docs/assets/screenshots/skin-charcoal.webp" alt="炭夜深色皮肤下的新会话与快捷指令" width="100%">
+</p>
 
 <table>
 <tr>
@@ -216,7 +224,7 @@ Claude 还在干活时也能补充要求或纠正方向：点「引导」或按 
 
 ## 插件、创意工坊与皮肤
 
-工作台是一个可以扩展的底座。统计用量、养一只宠物、给监控页加一块看板，或者换一套顺眼的配色，都可以做成插件和皮肤，在顶栏的 **创意工坊** 里一键安装。
+工作台是一个可以扩展的底座。统计用量、养一只宠物、给监控页加一块看板，或者换一套顺眼的配色，都可以做成插件和皮肤，在顶栏的 **更多操作 → 创意工坊** 里一键安装。
 
 <p align="center">
   <img src="docs/assets/screenshots/workshop.webp" alt="创意工坊：浏览、安装插件与皮肤" width="100%">
@@ -250,7 +258,7 @@ Claude 还在干活时也能补充要求或纠正方向：点「引导」或按 
 | ⏯️ 任务断点续跑 | 面板 · 可信后端 | 保存任务检查点，在原会话和工作区继续；可另行开启有限自动恢复 |
 | 🍅 番茄专注 | 面板 · 后台 · 状态栏 | 番茄工作法计时器，来自创意工坊 |
 
-前五个随工作台内置，**全部默认关闭**。多账号与续跑逻辑分别位于 [`plugins/account-pool/`](plugins/account-pool/README.md) 和 [`plugins/task-resume/`](plugins/task-resume/README.md)，可以分别启用和维护；底座只提供通用插件接口、执行锁、生命周期与存储边界。**11 款皮肤**里有 9 款内置，琥珀和霜来自创意工坊：
+前五个随工作台内置，**全部默认关闭**。多账号与续跑逻辑分别位于 [`plugins/account-pool/`](plugins/account-pool/README.md) 和 [`plugins/task-resume/`](plugins/task-resume/README.md)，可以分别启用和维护；底座只提供通用插件接口、执行锁、生命周期与存储边界。**13 款皮肤**里有 11 款内置，琥珀和霜来自创意工坊：
 
 <table>
 <tr>
@@ -384,7 +392,7 @@ fusheng-kelaude-workbench/
 │   ├── plugins.mjs         # 插件与皮肤的校验、安装、沙箱页面和创意工坊
 │   ├── server-plugins.mjs  # 可信后端的通用宿主、生命周期与会话归属门禁
 │   └── …                   # 鉴权、环境隔离、系统监控、Root 运维开关
-├── public/                 # 单页应用：index.html · app.js · styles.css
+├── public/                 # 单页应用 · index.html · app.js · styles.css · workbench.css
 │   ├── plugin-host.js      # 插件宿主：沙箱 iframe 与权限通道
 │   ├── plugin-sdk/         # 插件 SDK（window.workbench）与基础样式
 │   ├── themes.js           # 内置皮肤与皮肤变量

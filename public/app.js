@@ -1,11 +1,14 @@
-const ASSET_V = '1.8.0';
-import { createThemeController, AUTO_THEMES, cssToHex, xtermTheme, monacoTheme } from './themes.js?v=1.8.0';
-import { createPluginHost } from './plugin-host.js?v=1.8.0';
+const ASSET_V = '1.9.0';
+import { createThemeController, AUTO_THEMES, cssToHex, xtermTheme, monacoTheme } from './themes.js?v=1.9.0';
+import { createPluginHost } from './plugin-host.js?v=1.9.0';
 let workshop = null;
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const icons = {
+  burst: '<path d="M12 1v22M1 12h22M6.5 2.47l11 19.06M2.47 6.5l19.06 11M2.47 17.5l19.06-11M6.5 21.53l11-19.06" stroke-width="2.3"/>',
+  sidebar: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/>',
+  more: '<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.4"/>',
   puzzle: '<path d="M5.4 7.6h3.7a2.3 2.3 0 1 1 4.6 0h2.7v3.7a2.3 2.3 0 1 1 0 4.6v2.7h-11Z"/>', palette: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.2 0 1.9-.8 1.9-1.8 0-.6-.3-1-.6-1.4-.3-.4-.6-.8-.6-1.4 0-1 .8-1.8 1.8-1.8H17a3.5 3.5 0 0 0 3.5-3.5c0-3.9-3.8-7.1-8.5-7.1Z"/><circle cx="7.7" cy="11.6" r="1.1"/><circle cx="10.4" cy="7.7" r="1.1"/><circle cx="15" cy="8.1" r="1.1"/>',
   store: '<path d="M4 9.5 5.5 4h13L20 9.5a2.7 2.7 0 0 1-5.3.6 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 9.5Z"/><path d="M5.5 12.4V20h13v-7.6M10 20v-4.5h4V20"/>', grip: '<circle cx="9" cy="6" r=".9"/><circle cx="15" cy="6" r=".9"/><circle cx="9" cy="12" r=".9"/><circle cx="15" cy="12" r=".9"/><circle cx="9" cy="18" r=".9"/><circle cx="15" cy="18" r=".9"/>',
   command: '<path d="M9 7V5a2 2 0 1 0-2 2h10a2 2 0 1 0-2-2v14a2 2 0 1 0 2-2H7a2 2 0 1 0 2 2V7Z"/>', panel: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M14 4v16"/>', brain: '<path d="M12 4a3 3 0 0 0-5-1 3 3 0 0 0-3 5 4 4 0 0 0 0 7 3 3 0 0 0 3 5 3 3 0 0 0 5-1V4Zm0 0a3 3 0 0 1 5-1 3 3 0 0 1 3 5 4 4 0 0 1 0 7 3 3 0 0 1-3 5 3 3 0 0 1-5-1M7 7l3 2M17 7l-3 2M7 16l3-2M17 16l-3-2"/>', paperclip: '<path d="m21 11-8 8a6 6 0 0 1-8-8l9-9a4 4 0 0 1 6 6l-9 9a2 2 0 0 1-3-3l8-8"/>', download: '<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>', upload: '<path d="M12 16V4m-5 5 5-5 5 5M4 16v5h16v-5"/>', save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h12l4 4v12a2 2 0 0 1-2 2ZM7 3v6h10V3M7 21v-8h10v8"/>', branch: '<circle cx="6" cy="4" r="2"/><circle cx="6" cy="20" r="2"/><circle cx="18" cy="6" r="2"/><path d="M6 6v12M18 8c0 5-12 2-12 8"/>', 'file-plus': '<path d="M14 2H6a2 2 0 0 0-2 2v16h16V8l-6-6Zm0 0v6h6M8 14h8M12 10v8"/>', 'folder-plus': '<path d="M3 7V5h7l2 2h9v13H3V7ZM12 10v7M8.5 13.5h7"/>', code: '<path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/>', at: '<circle cx="12" cy="12" r="4"/><path d="M16 8v6a2 2 0 0 0 4 0v-2a8 8 0 1 0-4 7"/>',
@@ -54,7 +57,7 @@ const icons = {
   'shield-bad': '<path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z"/><path d="m9.5 9.5 5 5M14.5 9.5l-5 5"/>',
 };
 const icon = name => `<svg viewBox="0 0 24 24" aria-hidden="true">${icons[name] || icons.file}</svg>`;
-const assistantMark = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c.9 5.1 3.9 8.1 9 9-5.1.9-8.1 3.9-9 9-.9-5.1-3.9-8.1-9-9 5.1-.9 8.1-3.9 9-9Z"/><path d="M19.5 2v4M17.5 4h4"/></svg>';
+const assistantMark = icon('burst');
 $$('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
 
 const storage = { get(key) { try { return localStorage.getItem(key); } catch { return null; } }, set(key, value) { try { if (value) localStorage.setItem(key, value); else localStorage.removeItem(key); } catch {} } };
@@ -64,7 +67,7 @@ const ide = { usage: null, workspaceOpen: false, directory: '', explorer: 'files
 // expanded activities/steps, loaded full tool records, sync timers.
 const ui = { renderedFor: null, outgoing: null, items: new Map(), pending: new Set(), reveal: new Map(), fresh: new Set(), patchLog: [], entryGroups: new Map(), stuck: true, pointerDown: false, touching: false, autoScrollTop: null, lastScrollTop: 0, skew: 0, lastProgressAt: 0, raf: 0, lastFrameAt: 0, renderPending: false, resyncTimer: null, monitorTimer: null, openGroups: new Set(), openSteps: new Set(), openThinking: new Set(), closedThinking: new Set(), fullTools: new Map(), loadingTools: new Set(), unseen: false, activeDocBySession: new Map(), usageKey: '', usageCollapsed: storage.get('cloud-ops-workbench-usage-collapsed') === '1', notify: storage.get('cloud-ops-workbench-notify') === '1', attention: null, favicon: '', syncTimer: null, syncPaths: null, syncAll: false, todoOpen: false, noticesHTML: '', effortHTML: '', sessionsHTML: '', outlineOpen: false, outlineKey: '', currentTurn: -1 };
 // Steps live in the activity panel by default; the transcript keeps one summary row per stretch of work.
-Object.assign(ui, { stepsInline: storage.get('cloud-ops-workbench-steps') === 'inline', activityPref: storage.get('cloud-ops-workbench-activity'), activityOpen: false, activitySuspended: false, activityTab: 'steps', activityFor: null, activityItems: new Map(), activityStuck: true, activityTimer: 0, openTurns: new Set(), closedTurns: new Set(), openFiles: new Set(), panelThinking: new Set(), envMonitorOpen: storage.get('cloud-ops-workbench-env-monitor-closed') !== '1', envSettingsOpen: false, envExpandedCheck: null, envFilter: 'all', clientSignalsCache: null, clientSignalsAt: 0 });
+Object.assign(ui, { stepsInline: storage.get('cloud-ops-workbench-steps') === 'inline', activityPref: storage.get('cloud-ops-workbench-activity'), activityOpen: false, activitySuspended: false, activityTab: 'steps', activityFor: null, activityItems: new Map(), activityStuck: true, activityTimer: 0, openTurns: new Set(), closedTurns: new Set(), openFiles: new Set(), panelThinking: new Set(), envMonitorOpen: storage.get('cloud-ops-workbench-env-monitor-closed') === '0', envSettingsOpen: false, envExpandedCheck: null, envFilter: 'all', clientSignalsCache: null, clientSignalsAt: 0 });
 const nf = new Intl.NumberFormat('zh-CN');
 const finite = value => typeof value === 'number' && Number.isFinite(value);
 const formatNumber = value => finite(value) ? nf.format(value) : '未提供';
@@ -124,7 +127,7 @@ function showLogin(error = '') {
   $('#boot').hidden = true; $('#app').hidden = true; $('#login-view').hidden = false;
   $('#login-error').textContent = error; $('#login-error').hidden = !error;
   $('#login-password').value = ''; $('#login-totp').value = '';
-  setTimeout(() => $('#login-password').focus(), 80);
+  if (matchMedia('(pointer:fine)').matches) $('#login-password').focus({ preventScroll: true });
 }
 async function showApp(auth) {
   state.authenticated = true; if (auth?.csrfToken) state.csrf = auth.csrfToken;
@@ -134,7 +137,7 @@ async function showApp(auth) {
   plugins.load().then(renderSafeBanner, error => toast(`插件暂时没有加载：${error.message}`, true));
   $('#boot').hidden = true; $('#login-view').hidden = true; $('#app').hidden = false;
   $('#login-password').value = ''; $('#login-totp').value = '';
-  ui.activityOpen = ui.activityPref === 'open' || (ui.activityPref == null && innerWidth >= 1280); layoutActivity();
+  ui.activityOpen = ui.activityPref === 'open' && !narrowLayout(); layoutActivity();
   const initial = state.sessions.find(s => s.id === storedId && !s.archived) || state.sessions.find(s => !s.archived);
   if (initial) await selectSession(initial.id, { prefetched: initial.id === storedId ? await prefetched : null }); else newSessionView();
   connectEvents();
@@ -273,7 +276,7 @@ function newSessionView() {
   renderModelOptions(storage.get('cloud-ops-workbench-model') || 'sonnet'); $('#mode-select').value = 'bypassPermissions';
   configureEffort(storage.get('cloud-ops-workbench-effort') || 'auto'); ide.directory = ''; ide.activeDocument = null; renderEditor(); renderAttachments(); renderTitleMeta(); if (ide.workspaceOpen) loadDirectory().catch(() => {});
   renderSessions(); renderMessages(); renderActivity(); renderMonitor(); renderTodos(); loadDraft(); closeSidebar(); switchView('chat'); plugins.activeChanged();
-  $('#message-input').focus();
+  if (matchMedia('(pointer:fine)').matches) $('#message-input').focus({ preventScroll: true });
 }
 async function selectSession(id, { prefetched = null } = {}) {
   if (id === state.activeId && state.session) { closeSidebar(); return; }
@@ -340,7 +343,7 @@ function renderSessions() {
   $('#toggle-archived').classList.toggle('active', state.archived); $('#toggle-archived').title = state.archived ? '查看最近会话' : '查看归档';
   if (!sessions.length) {
     ui.sessionsHTML = '';
-    const emptyMsg = query ? '没有找到匹配的会话或提问。' : state.archived ? '归档会话会保留在这里。' : activeFilter === 'running' ? '当前没有正在运行的会话。' : activeFilter === 'pinned' ? '还没有置顶会话，悬停会话点图钉即可固定。' : '留一点空间，给下一个好想法。<br>从新会话开始。';
+    const emptyMsg = query ? '没有找到匹配的会话或提问。' : state.archived ? '归档会话会保留在这里。' : activeFilter === 'running' ? '当前没有正在运行的会话。' : activeFilter === 'pinned' ? '还没有置顶会话，悬停会话点图钉即可固定。' : '发送第一条消息后，<br>会话会出现在这里。';
     $('#session-list').innerHTML = `<div class="session-list-empty">${emptyMsg}</div>`; return;
   }
   let bucket = null;
@@ -847,7 +850,11 @@ function renderMessages() {
     if (!container.querySelector(':scope > #welcome')) container.innerHTML = welcomeHTML;
     ui.renderedFor = null; ui.items = new Map(); ui.pending.clear(); renderTurnOutline(); updateScrollButton(); scheduleActivity(); return false;
   }
+  // Only measure on the first send. Stream patches must never restart the transition.
   const first = ui.renderedFor !== (session?.id ?? 'new');
+  const dock = first && !reduceMotion.matches && outgoingFor(session)
+    && container.querySelector(':scope > #welcome') && $('.composer-area');
+  const from = dock && dock.getBoundingClientRect().top;
   if (first) { container.replaceChildren(); ui.renderedFor = session?.id ?? 'new'; ui.unseen = false; }
   $$(':scope > :not([data-key])', container).forEach(el => el.remove());
   const existing = new Map($$(':scope > [data-key]', container).map(el => [el.dataset.key, el]));
@@ -859,7 +866,7 @@ function renderMessages() {
       const row = document.createElement(item.kind === 'user' ? 'article' : 'div');
       row.innerHTML = rowMarkup(item); row.dataset.key = item.key; row.dataset.sig = sig;
       if (item.kind === 'tool' || item.kind === 'permissions') enhanceMarkdown(row);
-      if (el) el.replaceWith(row); else { added = true; if (item.kind === 'permissions') ui.stuck = true; if (!first) appeared.push(row); }
+      if (el) el.replaceWith(row); else { added = true; if (item.kind === 'permissions') ui.stuck = true; if (!first || dock) appeared.push(row); }
       el = row;
     }
     const cls = rowClass(item); if (el.className !== cls) el.className = cls;
@@ -868,6 +875,11 @@ function renderMessages() {
     if (syncRow(item, el)) { ui.pending.add(item.key); busy = true; }
   });
   for (const el of existing.values()) el.remove();
+  if (dock) {
+    const offset = from - dock.getBoundingClientRect().top;
+    dock.animate?.([{ transform: `translateY(${offset}px)` }, { transform: 'none' }],
+      { duration: 340, easing: 'cubic-bezier(.2,.8,.2,1)' });
+  }
   if (!reduceMotion.matches) for (const row of appeared) row.animate?.([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
   if (ui.stuck) stickToBottom(); else if (added || busy) ui.unseen = true;
   renderTurnOutline(); updateScrollButton(); scheduleActivity();
@@ -1074,7 +1086,7 @@ function jumpToTool(id) {
   if (!ui.stepsInline) { revealInActivity({ tool: id }); return; }
   chatItems(state.session); if (!ui.entryGroups.has(`s:${id}`)) return;
   keepGroupOpen(`s:${id}`); ui.openSteps.add(id); ui.stuck = false; renderMessages();
-  requestAnimationFrame(() => { const el = (ui.items.get(`s:${id}`) || ui.items.get(ui.entryGroups.get(`s:${id}`)))?.el; if (!el?.isConnected) return; el.scrollIntoView({ block: 'center', behavior: 'smooth' }); const flash = cssToHex('var(--amber-soft)', '#fdf3d8'); el.animate?.([{ backgroundColor: flash }, { backgroundColor: flash, offset: .3 }, { backgroundColor: 'transparent' }], { duration: 1800, easing: 'ease-out' }); });
+  requestAnimationFrame(() => { const el = (ui.items.get(`s:${id}`) || ui.items.get(ui.entryGroups.get(`s:${id}`)))?.el; if (!el?.isConnected) return; el.scrollIntoView({ block: 'center', behavior: reduceMotion.matches ? 'auto' : 'smooth' }); const flash = cssToHex('var(--amber-soft)', '#fdf3d8'); el.animate?.([{ backgroundColor: flash }, { backgroundColor: flash, offset: .3 }, { backgroundColor: 'transparent' }], { duration: 1800, easing: 'ease-out' }); });
 }
 function emptyMarkup(symbol, title, description) { return `<div class="empty-card">${icon(symbol)}<strong>${escape(title)}</strong><p>${escape(description)}</p></div>`; }
 
@@ -1083,7 +1095,8 @@ function activityRowMarkup(item) {
   const stats = item.add || item.del ? `<span class="step-stats"><b>+${item.add}</b>${item.del ? `<i>−${item.del}</i>` : ''}</span>` : '';
   return `<button type="button" class="flow-head" data-open-activity="${escape(item.key)}" title="在右侧「执行过程」查看每一步"><span class="flow-dot" aria-hidden="true">${dotMark(item.cls, 'layers')}</span><span class="flow-verb">${escape(item.title)}</span>${stats}<span class="flow-meta">${item.meta}</span><span class="activity-link">${icon('panel')}<span>详情</span></span></button>${item.live ? '<p class="activity-peek" hidden></p>' : ''}`;
 }
-const narrowLayout = () => matchMedia('(max-width: 1100px)').matches;
+const drawerMode = matchMedia('(max-width: 1100px)');
+const narrowLayout = () => drawerMode.matches;
 const activityVisible = () => ui.activityOpen && !ui.activitySuspended;
 // Turns of the session with what Claude did in each: the activities (steps) and the replies between them.
 function activityTurns(session) {
@@ -1255,7 +1268,7 @@ function setStepsInline(inline) {
   ui.stuck = false; renderMessages(); renderActivity();
   toast(inline ? '执行步骤改为在对话中逐条展开。' : '对话区只保留每段工作的一行摘要，步骤在「执行过程」中查看。');
 }
-function flash(el) { el?.animate?.([{ backgroundColor: '#fdf3d8' }, { backgroundColor: '#fdf3d8', offset: .3 }, { backgroundColor: 'transparent' }], { duration: 1800, easing: 'ease-out' }); }
+function flash(el) { if (reduceMotion.matches) return; el?.animate?.([{ backgroundColor: '#fdf3d8' }, { backgroundColor: '#fdf3d8', offset: .3 }, { backgroundColor: 'transparent' }], { duration: 1800, easing: 'ease-out' }); }
 // Bring an activity or step into view in the panel, opening the turn that holds it.
 function revealInActivity({ activity, tool }) {
   const session = state.session; if (!session) return;
@@ -1352,7 +1365,7 @@ function renderServer() {
 /* ---------- Controls, run status, cross-session awareness ---------- */
 function renderTitleMeta() {
   const root = state.activeId ? sessionRoot() : null;
-  $('#workspace-path').textContent = root ? displayPath(root, null) : state.activeId ? 'Claude Code 云端会话' : '发送第一条消息后创建独立工作目录';
+  $('#workspace-path').textContent = root ? displayPath(root, null) : state.activeId ? 'Claude Code 云端会话' : 'Claude Code';
   $('#workspace-path').title = root ? `${root}${state.account?.version ? ` · Claude Code ${state.account.version}` : ''} · 点击打开工作区` : '';
   $('#workspace-path').classList.toggle('linked', Boolean(root));
 }
@@ -1419,7 +1432,7 @@ function renderNotices() {
   });
   box.hidden = !wanted.length;
 }
-const faviconBase = '<rect width="64" height="64" rx="18" fill="#182d2c"/><text x="32" y="44" text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-size="40" fill="#bde5cc">氪</text>';
+const faviconBase = '<rect width="64" height="64" rx="16" fill="#c45935"/><g transform="translate(8 8) scale(2)" stroke="#fff5df" stroke-linecap="round"><path d="M12 1v22M1 12h22M6.5 2.47l11 19.06M2.47 6.5l19.06 11M2.47 17.5l19.06-11M6.5 21.53l11-19.06" stroke-width="2.3"/></g>';
 function setFavicon(color) {
   if ((color || '') === ui.favicon) return; ui.favicon = color || '';
   const dot = color ? `<circle cx="51" cy="13" r="12" fill="${color}" stroke="#f6f5f0" stroke-width="4"/>` : '';
@@ -1478,7 +1491,10 @@ function updateControls() {
   $('#start-shell').disabled = ide.terminalStarting || inRun || terminalBusy || loginBusy || state.accountSwitchPending;
   $('#start-claude').disabled = ide.terminalStarting || inRun || terminalBusy || loginBusy || !ready || state.accountSwitchPending;
   $('#message-input').disabled = archived || !ready;
-  $('#message-input').placeholder = archived ? '这个会话已归档，恢复后可继续对话。' : !ready ? (state.execution?.detail || '工作台尚未登录 Claude 账号') : inRun ? '补充要求或纠正方向，按 Enter 发送引导，Claude 会在下一步读到…' : slots.full ? `已有 ${slots.count} 个任务在并行运行，其中一个完成后即可发送…` : '描述任务，或者先聊聊你的想法…';
+  for (const button of $$('.welcome-suggestions button')) {
+    if (button.disabled !== (archived || !ready)) button.disabled = archived || !ready;
+  }
+  $('#message-input').placeholder = archived ? '这个会话已归档，恢复后可继续对话。' : !ready ? (state.execution?.detail || '工作台尚未登录 Claude 账号') : inRun ? '补充要求或纠正方向，按 Enter 发送引导，Claude 会在下一步读到…' : slots.full ? `已有 ${slots.count} 个任务在并行运行，其中一个完成后即可发送…` : '给 Claude 发送消息，输入 / 查看命令…';
   $('#active-run-strip').hidden = !inRun;
   $('#active-run-strip').classList.toggle('wait', state.session?.status === 'awaiting_approval');
   $('#active-run-label').textContent = inRun ? currentActivity(state.session) : '';
@@ -1500,7 +1516,15 @@ function updateRunClock() {
 }
 function resizeInput() { const input = $('#message-input'); input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, innerWidth < 680 ? 180 : 240)}px`; }
 function switchView(view) { if (view?.startsWith('plugin:') && !plugins.hasView(view)) view = 'chat'; const changed = state.view !== view; state.view = view; $('#chat-view').hidden = view !== 'chat'; $('#monitor-view').hidden = view !== 'monitor'; $$('.view-tab').forEach(button => { const selected = button.dataset.tab === view; button.classList.toggle('active', selected); button.setAttribute('aria-selected', selected); }); plugins.setView(view); plugins.setMonitorVisible(view === 'monitor'); if (view === 'monitor') renderMonitor(); if (changed && ide.workspaceOpen && matchMedia('(max-width: 980px)').matches) closeWorkspace(); }
-function syncSidebarAccess() { const mobile = matchMedia('(max-width: 680px)').matches; const open = $('#sidebar').classList.contains('open'); $('#sidebar').inert = mobile && !open; $('#sidebar').setAttribute('aria-hidden', mobile && !open ? 'true' : 'false'); $('#mobile-menu').setAttribute('aria-expanded', String(open)); $('.main-shell').inert = mobile && open; }
+function syncSidebarAccess() {
+  const mobile = matchMedia('(max-width: 680px)').matches;
+  const open = $('#sidebar').classList.contains('open');
+  const hidden = mobile ? !open : $('#app').classList.contains('sidebar-folded');
+  $('#sidebar').inert = hidden;
+  $('#sidebar').setAttribute('aria-hidden', String(hidden));
+  $('#mobile-menu').setAttribute('aria-expanded', String(open));
+  $('.main-shell').inert = mobile && open;
+}
 function closeSidebar() { $('#sidebar').classList.remove('open'); $('#sidebar-scrim').hidden = true; syncSidebarAccess(); }
 // Runs on every scroll event and streaming frame, so it only touches the DOM when something changed.
 function updateScrollButton() {
@@ -1891,7 +1915,7 @@ function handleEnvHostClick(event) {
     if (act === 'unmute-all') { void updateEnvSettings({ mutedChecks: [] }, '已恢复全部环境安全警告。'); return; }
     if (act === 'clear-history') { void updateEnvSettings({ clearHistory: true }, '已重置近 24 小时出口轨迹基线。'); return; }
     if (act === 'toggle-open') {
-      ui.envMonitorOpen = !ui.envMonitorOpen; storage.set('cloud-ops-workbench-env-monitor-closed', ui.envMonitorOpen ? '' : '1');
+      ui.envMonitorOpen = !ui.envMonitorOpen; storage.set('cloud-ops-workbench-env-monitor-closed', ui.envMonitorOpen ? '0' : '1');
       renderEnvSafety();
       return;
     }
@@ -1901,18 +1925,18 @@ function handleEnvHostClick(event) {
   const segBtn = event.target.closest('[data-env-seg]');
   if (segBtn) {
     const id = segBtn.dataset.envSeg, host = segBtn.closest('.env-safety-host');
-    if (host?.id === 'monitor-env-safety' && !ui.envMonitorOpen) { ui.envMonitorOpen = true; storage.set('cloud-ops-workbench-env-monitor-closed', ''); }
+    if (host?.id === 'monitor-env-safety' && !ui.envMonitorOpen) { ui.envMonitorOpen = true; storage.set('cloud-ops-workbench-env-monitor-closed', '0'); }
     ui.envFilter = 'all'; ui.envExpandedCheck = ui.envExpandedCheck === id ? null : id;
     renderEnvSafety();
-    if (ui.envExpandedCheck && host) requestAnimationFrame(() => host.querySelector(`[data-env-check-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    if (ui.envExpandedCheck && host) requestAnimationFrame(() => host.querySelector(`[data-env-check-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
     return;
   }
   const focusBtn = event.target.closest('[data-env-focus]');
   if (focusBtn) {
     const id = focusBtn.dataset.envFocus, host = focusBtn.closest('.env-safety-host');
-    if (host?.id === 'monitor-env-safety' && !ui.envMonitorOpen) { ui.envMonitorOpen = true; storage.set('cloud-ops-workbench-env-monitor-closed', ''); }
+    if (host?.id === 'monitor-env-safety' && !ui.envMonitorOpen) { ui.envMonitorOpen = true; storage.set('cloud-ops-workbench-env-monitor-closed', '0'); }
     ui.envFilter = 'all'; ui.envExpandedCheck = id; renderEnvSafety();
-    requestAnimationFrame(() => host?.querySelector(`[data-env-check-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
+    requestAnimationFrame(() => host?.querySelector(`[data-env-check-id="${CSS.escape(id)}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduceMotion.matches ? 'auto' : 'smooth' }));
     return;
   }
   const toggleBtn = event.target.closest('[data-env-toggle-item]');
@@ -2195,7 +2219,7 @@ function commandsList() {
     }
   }
   for (const command of plugins.commands()) list.push({ ...command, group: '插件' });
-  if (!safeMode) for (const theme of [{ id: 'auto', name: '跟随系统', description: '随系统深浅色在云杉与墨夜之间切换' }, ...themes.list()]) list.push({ id: `theme:${theme.id}`, group: '外观', title: `皮肤：${theme.name}`, subtitle: `${(themes.pref === 'auto' ? theme.id === 'auto' : theme.id === themes.pref) ? '当前 · ' : ''}${theme.description || ''}`, icon: 'palette', run: () => setTheme(theme.id) });
+  if (!safeMode) for (const theme of [{ id: 'auto', name: '跟随系统', description: '随系统深浅色在陶白与炭夜之间切换' }, ...themes.list()]) list.push({ id: `theme:${theme.id}`, group: '外观', title: `皮肤：${theme.name}`, subtitle: `${(themes.pref === 'auto' ? theme.id === 'auto' : theme.id === themes.pref) ? '当前 · ' : ''}${theme.description || ''}`, icon: 'palette', run: () => setTheme(theme.id) });
   for (const s of state.sessions.filter(s => !s.archived && s.id !== state.activeId).slice(0, 30)) list.push({ id: `session:${s.id}`, group: '会话', title: s.title || '未命名会话', subtitle: `${statusText[s.status] || '就绪'} · ${relativeTime(s.updatedAt || s.createdAt)}`, icon: 'message', run: () => selectSession(s.id) });
   for (const [key, d] of ide.documents) if (d.sessionId === state.activeId) list.push({ id: `doc:${key}`, group: '已打开的文件', title: d.path.split('/').at(-1), subtitle: d.path, icon: 'file', run: async () => { if (!ide.workspaceOpen) await openWorkspace(); ide.activeDocument = key; ui.activeDocBySession.set(state.activeId, key); renderEditor(); } });
   for (const entry of ide.entries) if (!isDirectory(entry) && !ide.documents.has(documentKey(state.activeId, entry.path))) list.push({ id: `file:${entry.path}`, group: '工作区文件', title: entry.name, subtitle: entry.path, icon: 'file', run: () => openPath(entry.path) });
@@ -2258,7 +2282,7 @@ function syncThemeToggle(theme = themes.current) {
   btn.innerHTML = icon(dark ? 'sun' : 'moon');
   const modeNote = themes.pref === 'auto' ? '（当前跟随系统）' : '';
   btn.setAttribute('aria-label', dark ? '切换为浅色皮肤' : '切换为深色皮肤');
-  btn.title = `当前皮肤：${theme?.name || '云杉'}${modeNote} · 点击切换${dark ? '浅色' : '深色'} · Shift+点击跟随系统`;
+  btn.title = `当前皮肤：${theme?.name || '陶白'}${modeNote} · 点击切换${dark ? '浅色' : '深色'} · Shift+点击跟随系统`;
   if (themes.pref !== 'auto' && theme?.id && theme?.scheme) storage.set(`cloud-ops-workbench-last-${theme.scheme}`, theme.id);
 }
 function toggleColorScheme(followSystem = false) {
@@ -2297,6 +2321,59 @@ $('#login-form').addEventListener('submit', async event => {
 });
 $('#toggle-password').addEventListener('click', () => { const input = $('#login-password'); const show = input.type === 'password'; input.type = show ? 'text' : 'password'; $('#toggle-password').innerHTML = icon(show ? 'eye-off' : 'eye'); $('#toggle-password').setAttribute('aria-label', show ? '隐藏口令' : '显示口令'); });
 $('#logout').addEventListener('click', async () => { try { await plugins.flush(); await api('/api/logout', { method: 'POST', body: {} }); try { Object.keys(localStorage).filter(key => key.startsWith('cloud-ops-workbench-draft:') || key === 'cloud-ops-workbench-active').forEach(key => localStorage.removeItem(key)); } catch {} state.draftLoaded = false; state.pendingSend = null; state.pendingSteer = null; $('#message-input').value = ''; showLogin(); } catch (error) { toast(error.message, true); } });
+// The composer stays mounted so a first send never drops focus or a draft.
+$('.welcome-suggestions').addEventListener('click', event => {
+  const button = event.target.closest('button[data-suggestion]');
+  if (!button) return;
+  const input = $('#message-input');
+  if (input.disabled) return;
+  const draft = input.value.trimEnd();
+  if (draft.length + button.dataset.suggestion.length + 1 > input.maxLength) {
+    toast('请先缩短草稿，再添加快捷指令。', true);
+    return;
+  }
+  input.value = (draft ? draft + '\n' : '') + button.dataset.suggestion;
+  focusComposer();
+});
+const moreTools = $('#more-tools');
+function dismissTools() { moreTools.open = false; }
+moreTools.addEventListener('click', event => {
+  if (event.target.closest('button')) dismissTools();
+});
+moreTools.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    event.stopPropagation();
+    dismissTools();
+    $('summary', moreTools).focus();
+  }
+});
+for (const type of ['pointerdown', 'focusin']) {
+  document.addEventListener(type, event => {
+    if (moreTools.open && !moreTools.contains(event.target)) dismissTools();
+  });
+}
+function foldSidebar(fold) {
+  $('#app').classList.toggle('sidebar-folded', fold);
+  const toggle = $('#sidebar-toggle');
+  toggle.setAttribute('aria-expanded', String(!fold));
+  toggle.title = fold ? '展开会话列表' : '收起会话列表';
+  toggle.setAttribute('aria-label', toggle.title);
+  syncSidebarAccess();
+  ide.editor?.layout?.();
+  if (ide.xterm) fitTerminal();
+}
+foldSidebar(storage.get('cloud-ops-workbench-sidebar-folded') === '1');
+$('#sidebar-toggle').addEventListener('click', () => {
+  const fold = !$('#app').classList.contains('sidebar-folded');
+  foldSidebar(fold);
+  storage.set('cloud-ops-workbench-sidebar-folded', fold ? '1' : '');
+});
+// The desktop pane becomes a modal drawer on narrow screens. Never cover the chat on resize.
+drawerMode.addEventListener('change', () => {
+  if (drawerMode.matches && ui.activityOpen) setActivityOpen(false, { remember: false });
+  else if (!drawerMode.matches && ui.activityPref === 'open' && !ide.workspaceOpen) setActivityOpen(true, { remember: false });
+});
+
 $('#new-session').addEventListener('click', newSessionView);
 $('#session-search').addEventListener('input', renderSessions);
 $('#session-filters').addEventListener('click', event => { const btn = event.target.closest('[data-session-filter]'); if (btn) { state.sessionFilter = btn.dataset.sessionFilter; renderSessions(); } });
@@ -2371,8 +2448,6 @@ $('#messages').addEventListener('click', async event => {
   if (openButton) { openPath(openButton.dataset.openPath, { line: openButton.dataset.openLine }); return; }
   const taskButton = event.target.closest('.task-list .task-item > button[data-task-stop]');
   if (taskButton) { stopTask(taskButton.dataset.taskStop); return; }
-  const suggestion = event.target.closest('.welcome-suggestions > button[data-suggestion]');
-  if (suggestion) { $('#message-input').value = suggestion.dataset.suggestion; resizeInput(); preserveDraft(); updateControls(); $('#message-input').focus(); return; }
   const copyTurn = event.target.closest('.turn-foot > button[data-copy-turn]');
   if (copyTurn) { const text = turnText(copyTurn.dataset.copyTurn); if (text && await copy(text)) toast('回复已复制。'); return; }
   const gotoTurnBtn = event.target.closest('.turn-foot > button[data-goto-turn]');

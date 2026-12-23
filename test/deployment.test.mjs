@@ -88,7 +88,7 @@ test('verifyBuild rejects incomplete Monaco or static assets before switching cu
   const populateValidBuild = async (_program, args, options) => {
     if (args[0] !== 'run' || args[1] !== 'build') return;
     await fs.mkdir(path.join(options.cwd, 'public/vendor/editor/assets'), {recursive: true});
-    for (const rel of ['public/index.html', 'public/app.js', 'public/styles.css',
+    for (const rel of ['public/index.html', 'public/app.js', 'public/styles.css', 'public/workbench.css', 'public/console.svg',
       'public/vendor/editor/monaco.js', 'public/vendor/editor/monaco.css',
       'public/vendor/editor/editor.worker.js', 'public/vendor/editor/json.worker.js',
       'public/vendor/editor/css.worker.js', 'public/vendor/editor/html.worker.js',

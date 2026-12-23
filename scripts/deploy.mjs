@@ -9,7 +9,7 @@ import {parseEnv, validateConfig, inside, exists, assertNoSymlink, writeNew, com
 const sourceRoot = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const marker = 'fusheng-kelaude-workbench-deployment';
 const copyEntries = ['package.json', 'package-lock.json', 'server.mjs', 'lib', 'public', 'scripts', 'plugins', 'workshop', 'docs', 'deploy', 'test', 'README.md', 'LICENSE', 'SECURITY.md', 'DISCLAIMER.md', '.env.example', 'AGENTS.md'];
-const builtStaticFiles = ['public/index.html', 'public/app.js', 'public/styles.css',
+const builtStaticFiles = ['public/index.html', 'public/app.js', 'public/styles.css', 'public/workbench.css', 'public/console.svg',
   'public/vendor/editor/monaco.js', 'public/vendor/editor/monaco.css',
   'public/vendor/editor/editor.worker.js', 'public/vendor/editor/json.worker.js',
   'public/vendor/editor/css.worker.js', 'public/vendor/editor/html.worker.js',

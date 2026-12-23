@@ -14,7 +14,15 @@ const pairs = text => Object.fromEntries(text.trim().split(/\s+(?=[a-zA-Z0-9-]+:
 const skin = (id, name, scheme, description, tokens, terminal, editor = '') => ({ id, name, scheme, description, source: 'builtin', tokens: pairs(tokens), terminal: pairs(terminal), editor: editor ? pairs(editor) : {} });
 
 export const THEMES = [
-  skin('spruce', '云杉', 'light', '默认 · 松针绿配暖白纸面，安静耐看',
+  skin('kiln', '陶白', 'light', '默认 · 陶土橙与暖白纸面',
+    'bg:#fcfbf8 bg-2:#f3f0eb surface:#ffffff surface-2:#faf9f6 sunken:#f2efe9 line:#e8e4dd line-2:#dad5cc ink:#282622 ink-2:#47433d ink-3:#65615a ink-4:#7a746c ink-5:#918b83 brand:#c15532 brand-2:#af4425 brand-3:#89381f brand-4:#ef9869 brand-soft:#f9e4d9 brand-tint:#fff4ec brand-line:#ebc5af on-brand:#ffffff amber:#966119 amber-2:#cf8a2c amber-soft:#fff4de amber-line:#eccea2 red:#b43d33 red-soft:#fcece8 red-line:#efc8bf blue:#35668d blue-soft:#eaf2fa ok:#36916d side-0:#e7e4de side:#f5f3ee side-2:#faf8f4 side-3:#e9e6df side-line:#e4e0d9 side-ink:#2f2c28 side-ink-2:#524e47 side-ink-3:#777269 side-accent:#b24a2a side-ok:#33946e side-warn:#c28731 side-bad:#c45443 code-bg:#282624 code-ink:#f3ece3 code-line:#443e39 code-accent:#ffb589 code-muted:#c0b4a7 term-bg:#211f1e term-bar:#2f2c2a term-ink:#f5ede4 term-ink-2:#e5d8ca term-ink-3:#b7a99d term-accent:#ffa474 term-bad:#ff9086 term-warn:#edce90 shadow:#452e20 modified:#c97f45',
+    'background:#211f1e foreground:#f5ede4 cursor:#ffa474 selectionBackground:#ffa47445 black:#211f1e red:#ff9890 green:#a9d68b yellow:#efd08d blue:#98c5e7 magenta:#dda2d3 cyan:#85d1c7 white:#f5ede4 brightBlack:#a69e95',
+    'keyword:#c15532 string:#966119 number:#b43d33 type:#35668d'),
+  skin('charcoal', '炭夜', 'dark', '深色 · 暖炭灰与琥珀色高光',
+    'bg:#22211f bg-2:#1e1d1b surface:#2d2b28 surface-2:#282624 sunken:#1b1a19 line:#3e3b37 line-2:#524e49 ink:#f6f2e9 ink-2:#e1dcd4 ink-3:#c3bcb2 ink-4:#aaa399 ink-5:#999187 brand:#f29a70 brand-2:#ed8b60 brand-3:#ffb08c brand-4:#c97452 brand-soft:#4d362b brand-tint:#392a24 brand-line:#724632 on-brand:#251913 amber:#f1c477 amber-2:#dba456 amber-soft:#382e20 amber-line:#6e5130 red:#f99683 red-soft:#432723 red-line:#774039 blue:#88bee8 blue-soft:#1e303e ok:#6ac39b side-0:#11100f side:#191817 side-2:#1c1b19 side-3:#302e2b side-line:#100f0e side-ink:#f5f2ed side-ink-2:#ccc5bb side-ink-3:#9e978e side-accent:#ffa77c side-ok:#69c598 side-warn:#edb751 side-bad:#ff9382 code-bg:#171615 code-ink:#f3ece3 code-line:#393632 code-accent:#ffb589 code-muted:#b0a397 term-bg:#171615 term-bar:#211f1e term-ink:#f5ede4 term-ink-2:#e5d8ca term-ink-3:#b7a99d term-accent:#ffa474 term-bad:#ff9086 term-warn:#edce90 shadow:#000000 modified:#e0995b',
+    'background:#171615 foreground:#f5ede4 cursor:#ffa474 selectionBackground:#ffa47445 black:#211f1e red:#ff9890 green:#a9d68b yellow:#efd08d blue:#98c5e7 magenta:#dda2d3 cyan:#85d1c7 white:#f5ede4 brightBlack:#a69e95',
+    'keyword:#f29a70 string:#f1c477 number:#f99683 type:#88bee8'),
+  skin('spruce', '云杉', 'light', '浅色 · 松针绿配暖白纸面，安静耐看',
     'bg:#f6f5f0 bg-2:#efeee7 surface:#fffefb surface-2:#fafaf6 sunken:#f1f2ec line:#e4e5dd line-2:#d7dad0 ink:#1c2a26 ink-2:#3b4943 ink-3:#5b6861 ink-4:#858f88 ink-5:#aab1ab brand:#2f6a52 brand-2:#255845 brand-3:#1b4234 brand-4:#82b897 brand-soft:#e3eee6 brand-tint:#f0f6f1 brand-line:#c6dbcd on-brand:#ffffff amber:#9a6214 amber-2:#c98a2e amber-soft:#fbf2df amber-line:#ebd4a4 red:#ad4537 red-soft:#fbebe7 red-line:#efcbc2 blue:#2e6482 blue-soft:#e8f1f6 ok:#5fb184 side-0:#0b1c1d side:#14282a side-2:#1a3234 side-3:#23403f side-line:#0b1a1b side-ink:#dde8e1 side-ink-2:#a3b8ad side-ink-3:#71897d side-accent:#a9cdb2 side-ok:#7bc493 side-warn:#e3b25a side-bad:#de7a68 code-bg:#16241f code-ink:#d5e3d1 code-line:#23362e code-accent:#83c79a code-muted:#86a58f term-bg:#14231f term-bar:#1a2d27 term-ink:#d6e8cf term-ink-2:#c3d6bc term-ink-3:#7f9d89 term-accent:#7fbf95 term-bad:#e0907d term-warn:#e7cd8f shadow:#1a2b24 modified:#c97f45',
     'background:#14231f foreground:#dbe7d6 cursor:#a9d4b4 selectionBackground:#8db27844 black:#24362f red:#e0907d green:#9fd1a4 yellow:#e2c98e blue:#8fb6c4 magenta:#c4a8c6 cyan:#94c9b6 white:#e6eee2 brightBlack:#5d7568'),
   skin('ink-night', '墨夜', 'dark', '深色 · 墨绿夜色，适合长时间值守',
@@ -50,9 +58,9 @@ export const THEMES = [
     'background:#000000 foreground:#ffffff cursor:#ffd400 selectionBackground:#ffd40055 black:#000000 red:#ff7a7a green:#3ddc84 yellow:#ffd400 blue:#7aa7ff magenta:#ff8cf0 cyan:#5ff0ff white:#ffffff brightBlack:#a0a0a0',
     'keyword:#0039b3 string:#006b3c number:#a3001c type:#5a00b3 comment:#474747'),
 ];
-export const DEFAULT_THEME = 'spruce';
+export const DEFAULT_THEME = 'kiln';
 // "Follow system" pairs a light and a dark skin.
-export const AUTO_THEMES = { light: 'spruce', dark: 'ink-night' };
+export const AUTO_THEMES = { light: 'kiln', dark: 'charcoal' };
 export const PREF_KEY = 'cloud-ops-workbench-theme-pref';
 export const CACHE_KEY = 'cloud-ops-workbench-theme';
 

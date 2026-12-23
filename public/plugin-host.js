@@ -1,7 +1,7 @@
 // Runs plugins inside sandboxed iframes (opaque origin: no cookies, no access to this page) and answers their
 // bridge calls. Every frame gets its own MessageChannel; a call is honored only when the plugin was granted the
 // matching permission. Plugins never receive conversation text, files, terminal output or credentials.
-import { pluginTokens } from './themes.js?v=1.8.0';
+import { DEFAULT_THEME, pluginTokens } from './themes.js?v=1.9.0';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const SURFACE_LABELS = { panel: '面板', widget: '小组件', overlay: '悬浮窗', background: '后台' };
@@ -37,7 +37,7 @@ export function createPluginHost(ctx) {
   let data = null, monitorShown = false, stats = null, statsAt = 0, statsRequest = null, metricsTimer = null;
   let composer = { sessionId: null, locked: false };
 
-  const themePayload = () => { const theme = ctx.theme(); return { id: theme?.id || 'spruce', name: theme?.name || '', scheme: theme?.scheme === 'dark' ? 'dark' : 'light', tokens: pluginTokens() }; };
+  const themePayload = () => { const theme = ctx.theme(); return { id: theme?.id || DEFAULT_THEME, name: theme?.name || '', scheme: theme?.scheme === 'dark' ? 'dark' : 'light', tokens: pluginTokens() }; };
   const usagePayload = () => {
     const u = ctx.usage() || {}, meter = w => ({ utilization: number(w?.utilization), resetsAt: typeof w?.resetsAt === 'string' ? w.resetsAt : null });
     return { fiveHour: meter(u.fiveHour), sevenDay: meter(u.sevenDay), rateLimited: u.rateLimited === true, cooldownUntil: typeof u.cooldownUntil === 'string' ? u.cooldownUntil : null, updatedAt: u.updatedAt || null, stale: u.stale !== false, unavailableReason: typeof u.unavailableReason === 'string' ? u.unavailableReason.slice(0, 200) : null };
